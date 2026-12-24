@@ -4,7 +4,9 @@ A 3D Christmas arcade game with an IT theme. Fly Santa's reindeer sleigh through
 
 ## Play
 
-Open `index.html` in a browser. Nothing to install: Three.js is bundled in `lib/`.
+**Play online:** https://spurgeno1.github.io/Christmas-game/ (the 2D version is at [classic.html](https://spurgeno1.github.io/Christmas-game/classic.html))
+
+Or open `index.html` in a browser. Nothing to install: Three.js is bundled in `lib/`.
 
 - **Steer:** mouse, touch, or the arrow keys (or A / D)
 - **Start:** Enter or Space
