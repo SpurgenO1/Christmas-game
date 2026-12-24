@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santa's Gift Rush</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A Christmas arcade game where you steer Santa's sleigh to catch falling presents, candy canes and stars while dodging lumps of coal. It is set in a snowy night village with a twinkling tree, shooting stars and a live countdown to Christmas. It has combos, levels, sound and a local leaderboard, like classic catch-the-falling-objects games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +19,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .hud small{font-size:.75em;color:var(--gold);margin-left:10px}
 .heart{color:#ff4d5e}.lost{color:#ffffff40}
 .screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:20px;overflow-y:auto}
+@media(max-width:899px){.screen{padding-bottom:80px}}
 .card{width:min(560px,100%);text-align:center;display:grid;gap:16px;justify-items:center;padding:clamp(20px,4vw,36px);border-radius:28px;background:#0d2238d0;border:2px solid #ffffff22;box-shadow:0 20px 60px #0009;backdrop-filter:blur(6px)}
 .hidden{display:none!important}
 h1{font:700 clamp(44px,8vw,80px)/1.05 "Mountains of Christmas",cursive;color:var(--snow);text-shadow:0 4px 0 var(--red),0 8px 30px #000a}
@@ -27,6 +29,7 @@ h1{font:700 clamp(44px,8vw,80px)/1.05 "Mountains of Christmas",cursive;color:var
 .cd div{background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:8px 12px;min-width:72px}
 .cd b{display:block;font-size:30px;line-height:1.1;color:var(--gold)}
 .cd span{font-size:13px;opacity:.75}
+@media(max-width:480px){.cd{gap:8px}.cd div{min-width:66px;padding:6px 10px}}
 .legend{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;text-align:left;font-size:15px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
 .legend .cane{background:repeating-linear-gradient(45deg,#d62839 0 4px,#fff 4px 8px)}

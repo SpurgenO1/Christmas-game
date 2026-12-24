@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jingle Bytes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Jingle Bytes is a 3D Christmas arcade game with an IT theme. You fly Santa's reindeer sleigh through a snowy village at night, catching laptops, smartphones, CPU chips and presents, using cloud and firewall power-ups, and dodging spiky computer viruses. It shows tech quotes and computing facts, with music, levels, a Christmas countdown and a local leaderboard, like an endless runner or catch-the-gifts game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +23,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .heart{color:#ff4d5e}.lost{color:#ffffff40}
 .screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:20px;overflow-y:auto}
 @media(min-width:900px){.screen{justify-items:start;padding-left:5vw}}
+@media(max-width:899px){.screen{padding-bottom:80px}}
 .card{width:min(600px,100%);text-align:center;display:grid;gap:13px;justify-items:center;padding:clamp(20px,3.5vw,34px);border-radius:28px;background:#0b1d33db;border:2px solid #ffffff22;box-shadow:0 20px 60px #0009;backdrop-filter:blur(6px)}
 .dept{font-size:15px;font-weight:600;color:var(--gold)}
 h1{font:700 clamp(48px,7vw,86px)/1 "Mountains of Christmas",cursive;color:var(--snow);text-shadow:0 4px 0 var(--red),0 8px 30px #000a}
@@ -558,7 +560,7 @@ function update(dt){
   if((blinkT-=dt)<=0){blinkT=.12;for(const b of blinkers){const a=b.a.array,n=a.length/3;for(let k=0;k<n;k++){const on=Math.sin(T*3+k*1.9+b.ph)>-.2?1:.15;a[k*3]=b.b[k*3]*on;a[k*3+1]=b.b[k*3+1]*on;a[k*3+2]=b.b[k*3+2]*on;}b.a.needsUpdate=true;}}
 
   if(state==='play'){tP.set(player.x*.55,4.4,9.5);tL.set(player.x*.75,1.7,-10);}
-  else{const a=Math.PI+Math.sin(T*.12)*.5,R=10;tP.set(S.position.x+Math.sin(a)*R,4.4+Math.sin(T*.3)*.6,-1+Math.cos(a)*R);tL.set(S.position.x,1.9,-1);
+  else{const a=Math.PI+Math.sin(T*.12)*.5,R=10;tP.set(S.position.x+Math.sin(a)*R,4.4+Math.sin(T*.3)*.6,-1+Math.cos(a)*R);tP.y+=Math.min(5,camP.distanceTo(tP)*.4);tL.set(S.position.x,1.9,-1);
     if(innerWidth>900){tL.x-=Math.cos(a)*3.4;tL.z+=Math.sin(a)*3.4;}}
   const k=1-Math.exp(-dt*(state==='play'?5:1.5));camP.lerp(tP,k);camL.lerp(tL,k);
   camera.position.copy(camP);shake=Math.max(0,shake-dt*1.2);
